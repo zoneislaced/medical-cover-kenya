@@ -112,6 +112,7 @@ for page in pages:
           <button type="button" class="button button-primary" data-open-prefill data-prefill-cover="{html.escape(page['cover_type'])}" data-prefill-location="{html.escape(page['location_label'])}" data-prefill-slug="{html.escape(slug)}">
             Get {html.escape(page['location_label'])} Ballpark &amp; Quotes <span>→</span>
           </button>
+          <a class="button button-outline" href="tel:+254706855633" data-contact-tel>Call Us <span>↗</span></a>
         </div>
 
         <div class="numbers-strip">
@@ -171,6 +172,10 @@ for page in pages:
 
   <footer class="site-footer">
     <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© 2026 Medical Cover Kenya. All rights reserved.</span>
+        <span><a href="tel:+254706855633" data-contact-tel>Call Us (+254 706 855633)</a> · <a href="https://wa.me/254706855633?text=Hello%20Medical%20Cover%20Kenya%2C%20I%27d%20like%20to%20enquire%20about%20medical%20cover." data-contact-wa target="_blank" rel="noopener">WhatsApp Us</a></span>
+      </div>
       <div class="footer-disclosure">
         Medical Cover Kenya is an independent digital marketing and quote-matching service. It is not an insurer, broker, or tied agent, does not underwrite policies, and never collects insurance premiums.
       </div>
@@ -213,7 +218,7 @@ hub_html = f"""<!DOCTYPE html>
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="../index.html" class="brand"><span class="brand-name">Medical <span>Cover Kenya</span><small>INDEPENDENT HEALTH COVER GUIDE</small></span></a>
-      <a class="button button-primary header-cta" href="../index.html#enquire">Find medical cover <span>↗</span></a>
+      <div style="display:flex;gap:10px;align-items:center;"><a class="button button-outline" href="tel:+254706855633" data-contact-tel>Call Us <span>↗</span></a><a class="button button-primary header-cta" href="../index.html#enquire">Find medical cover <span>↗</span></a></div>
     </div>
   </header>
   <main class="section-pad">

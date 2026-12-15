@@ -3,7 +3,7 @@ window.MCK_CONFIG = Object.freeze({
   whatsappHref:
     'https://wa.me/254706855633?text=Hello%20Medical%20Cover%20Kenya%2C%20I%27d%20like%20to%20enquire%20about%20medical%20cover.',
   whatsappBaseHref: 'https://wa.me/254706855633',
-  callLabelPrimary: 'Speak to an Advisor',
+  callLabelPrimary: 'Call Us',
   callLabelShort: 'Call Us',
   whatsappLabel: 'Chat on WhatsApp'
 });
