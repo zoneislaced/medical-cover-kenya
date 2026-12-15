@@ -13,7 +13,7 @@ mobileNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', 
   mobileNav?.classList.remove('open');
   mobileNav?.setAttribute('aria-hidden', 'true');
 }));
-const revealTargets = document.querySelectorAll('.section-heading, .cover-tile, .step, .benefit-card, .why-grid, .faq-list, .cta-box');
+const revealTargets = document.querySelectorAll('.section-heading, .cover-tile, .step, .benefit-card, .provider-item, .why-grid, .faq-list, .cta-box');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   revealTargets.forEach(el => el.classList.add('reveal'));
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -165,10 +165,10 @@ function validateCurrentStep() {
     const rawPhone = (content.querySelector('#lead-phone')?.value || state.phone || '').trim();
     const widgetReady = phoneWidget && window.intlTelInput && window.intlTelInput.utils;
     if (widgetReady) {
-      } else if (!normalizePhoneFallback(rawPhone, phoneWidget?.getSelectedCountryData?.().dialCode || state.phone_country_code || '254')) {
-      return showError('Enter a valid phone number, for example 0706 855 633 or +254 706 855 633.'), false;
+      if (!phoneWidget.isValidNumber()) return showError('Enter a valid phone number for the selected calling code.'), false;
+    } else if (!normalizePhoneFallback(rawPhone, phoneWidget?.getSelectedCountryData?.().dialCode || state.phone_country_code || '254')) {
+      return showError('Enter a valid phone number including your country code.'), false;
     }
-    if (!phoneWidget.isValidNumber()) return showError('Enter a valid phone number for the selected calling code.'), false;
     if (state.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) return showError('Please enter a valid email address or leave it blank.'), false;
     if (state.contact_method === 'Email' && !state.email) return showError('Please add an email address or choose WhatsApp / phone call.'), false;
     if (!state.consent) return showError('Please agree to the enquiry and data-sharing notice before submitting.'), false;
