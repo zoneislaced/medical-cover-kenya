@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "senior-parents-nairobi",
+    "url_path": "/medical-cover/senior-parents-nairobi/",
+    "audience_slug": "senior-parents-60-plus",
+    "audience_label": "Parents (60+)",
+    "cover_type": "Senior",
+    "benefit_slug": "inpatient-outpatient",
+    "benefit_label": "Inpatient + Outpatient",
+    "default_benefits": [
+      "Inpatient",
+      "Outpatient"
+    ],
+    "location_slug": "nairobi",
+    "location_label": "Nairobi",
+    "tier_slug": "mid-tier",
+    "tier_label": "Mid-Tier Panel",
+    "h1": "Medical Cover for Parents (60+) in Nairobi — Compare Realistic Plans",
+    "subtitle": "Bridge SHA gaps with private hospital inpatient and outpatient access across Nairobi without aggressive sales calls.",
+    "budget_range_annual": "KES 68,000 – 145,000 / yr",
+    "inpatient_limit_range": "KES 1M – 3M Inpatient Limit",
+    "waiting_period_summary": "30 days general illness • 10–12 months pre-existing & chronic conditions",
+    "hospital_panel_note": "Tier-1 & Tier-2 Nairobi panels including Aga Khan, Nairobi Hospital, MP Shah, Gertrude's, Mater, and Karen Hospital (depending on selected tier).",
+    "fits_best": [
+      "Adult children in Kenya or the diaspora funding predictable private hospital care for aging parents in Nairobi.",
+      "Households looking to top up Social Health Authority (SHA) baseline coverage for private ward comfort and faster specialist outpatient consults.",
+      "Parents aged 60–75 seeking structured annual chronic medication sub-limits alongside inpatient protection."
+    ],
+    "watch_outs": [
+      "Most Kenyan insurers enforce maximum entry ages between 65 and 75 for new senior policies (renewals often continue lifelong).",
+      "Pre-existing hypertension, diabetes, or cardiac conditions carry a 10–12 month waiting period and capped annual chronic sub-limits.",
+      "Outpatient visits at Tier-1 Nairobi hospitals frequently carry a KES 1,000–2,500 co-pay per visit on mid-tier plans."
+    ],
+    "faqs": [
+      {
+        "q": "Can I buy medical cover in Nairobi for parents over 65?",
+        "a": "Yes. Several licensed Kenyan insurers accept new senior applicants up to age 70 or 75, subject to a medical declaration and standard waiting periods."
+      },
+      {
+        "q": "How does private senior cover work alongside SHA in Nairobi?",
+        "a": "SHA provides baseline public and accredited facility support, while private senior medical cover pays for private hospital admissions, specialist outpatient clinics, and higher inpatient room limits."
+      },
+      {
+        "q": "Are pre-existing conditions like hypertension or diabetes covered?",
+        "a": "Yes, after an initial 10–12 month waiting period, up to the plan's chronic condition sub-limit. Sudden accidents are typically covered immediately once the policy activates."
+      },
+      {
+        "q": "Can diaspora children pay for their parents' Nairobi medical cover?",
+        "a": "Yes. Policyholders living abroad can sponsor parents residing in Nairobi and receive digital policy documents and WhatsApp support from one vetted advisor."
+      }
+    ]
+  },
+  {
+    "slug": "family-maternity-nairobi",
+    "url_path": "/medical-cover/family-maternity-nairobi/",
+    "audience_slug": "family-with-kids",
+    "audience_label": "Family + Kids",
+    "cover_type": "Family",
+    "benefit_slug": "maternity-cover",
+    "benefit_label": "Inpatient + Outpatient + Maternity",
+    "default_benefits": [
+      "Inpatient",
+      "Outpatient",
+      "Maternity"
+    ],
+    "location_slug": "nairobi",
+    "location_label": "Nairobi",
+    "tier_slug": "mid-tier",
+    "tier_label": "Mid-Tier & Executive Panels",
+    "h1": "Family & Maternity Medical Cover in Nairobi — Realistic Costs & Waiting Periods",
+    "subtitle": "Plan ahead for antenatal visits, normal or C-section delivery, and paediatric care at trusted Nairobi hospitals.",
+    "budget_range_annual": "KES 75,000 – 165,000 / yr",
+    "inpatient_limit_range": "KES 1M – 5M Family Shared Inpatient",
+    "waiting_period_summary": "30 days general • 10–12 months maternity waiting period before conception/claim",
+    "hospital_panel_note": "Covers major Nairobi maternity & paediatric wings including Nairobi Hospital, Aga Khan, MP Shah, Mater Misericordiae, and Avenue Healthcare.",
+    "fits_best": [
+      "Young couples and growing families planning a pregnancy at least 10–12 months ahead.",
+      "Parents wanting paediatric outpatient access, childhood immunisations, and private maternity ward cover.",
+      "Families seeking predictable C-section sub-limits (typically KES 120,000–250,000) rather than sudden out-of-pocket hospital bills."
+    ],
+    "watch_outs": [
+      "Maternity benefits enforce a strict 10–12 month waiting period—conceptions occurring before the waiting period lapses are excluded.",
+      "Maternity is a standalone sub-limit (e.g., KES 100k–250k), separate from the main KES 1M+ inpatient limit.",
+      "Newborns usually require formal addition to the policy within 14–30 days of birth to enjoy continuous cover."
+    ],
+    "faqs": [
+      {
+        "q": "Can I get medical cover in Kenya if I am already pregnant?",
+        "a": "Standard retail family plans enforce a 10–12 month waiting period for maternity, meaning an existing pregnancy is not covered under standard individual/family policies."
+      },
+      {
+        "q": "Does family maternity cover include Caesarean section (C-section)?",
+        "a": "Yes. Both normal delivery and medically necessary or elective C-sections are covered up to your selected maternity sub-limit once the waiting period is complete."
+      },
+      {
+        "q": "Are antenatal clinics and scans included?",
+        "a": "Antenatal consultations and obstetric ultrasounds are usually drawn either from the maternity sub-limit or your family outpatient benefit depending on the insurer."
+      },
+      {
+        "q": "When is my newborn baby added to the family cover?",
+        "a": "Most insurers allow you to add your newborn within 14 to 30 days of delivery upon submitting the birth notification and paying the pro-rata child premium."
+      }
+    ]
+  },
+  {
+    "slug": "individual-inpatient-mombasa",
+    "url_path": "/medical-cover/individual-inpatient-mombasa/",
+    "audience_slug": "individual",
+    "audience_label": "Individual",
+    "cover_type": "Individual",
+    "benefit_slug": "inpatient-only",
+    "benefit_label": "Inpatient Only",
+    "default_benefits": [
+      "Inpatient",
+      "Emergency / evacuation"
+    ],
+    "location_slug": "mombasa",
+    "location_label": "Mombasa",
+    "tier_slug": "affordable-essential",
+    "tier_label": "Affordable Essential",
+    "h1": "Affordable Individual Inpatient Cover in Mombasa — Protect Against Major Hospital Bills",
+    "subtitle": "Keep annual premiums lean by insuring major hospital admissions and emergencies across Mombasa while paying routine clinic visits out of pocket.",
+    "budget_range_annual": "KES 18,000 – 38,000 / yr",
+    "inpatient_limit_range": "KES 500k – 2M Inpatient Limit",
+    "waiting_period_summary": "Immediate accident cover • 30 days general illness • 12 months pre-existing",
+    "hospital_panel_note": "Direct cashless admission at Mombasa Hospital, Aga Khan Hospital Mombasa, Premier Hospital Nyali, Pandya Memorial, and Jocham Hospital.",
+    "fits_best": [
+      "Self-employed professionals and young adults in Mombasa who rarely visit outpatient clinics.",
+      "Buyers looking for maximum catastrophic hospital protection per shilling spent.",
+      "Residents pairing SHA baseline cover with private inpatient ward admission in Nyali, Tudor, or Mombasa Island."
+    ],
+    "watch_outs": [
+      "Routine doctor consultations, lab tests, and pharmacy prescriptions without admission are not covered on inpatient-only plans.",
+      "Pre-hospitalisation and post-hospitalisation follow-up windows are usually capped at 14–30 days around an approved admission.",
+      "Private en-suite room upgrades above standard ward bed limits require paying the room rate difference."
+    ],
+    "faqs": [
+      {
+        "q": "Why is inpatient-only medical cover so much cheaper in Mombasa?",
+        "a": "Outpatient visits happen frequently and carry high administrative costs. Removing outpatient lets insurers price major hospitalisation cover from roughly KES 18,000 per year for young adults."
+      },
+      {
+        "q": "Which Mombasa hospitals accept cashless inpatient cards?",
+        "a": "Depending on the tier chosen, panels include Aga Khan Mombasa, The Mombasa Hospital, Premier Hospital, Pandya Memorial, and Bomu Hospital."
+      },
+      {
+        "q": "Does inpatient-only cover road or sports accidents immediately?",
+        "a": "Yes. Accidental injuries requiring hospital admission are typically covered from day one once payment is receipted."
+      },
+      {
+        "q": "Can I add outpatient or dental later at renewal?",
+        "a": "Yes. You can upgrade your benefit scope at your annual policy renewal date."
+      }
+    ]
+  },
+  {
+    "slug": "sme-staff-nairobi",
+    "url_path": "/medical-cover/sme-staff-nairobi/",
+    "audience_slug": "sme-staff",
+    "audience_label": "SME Team",
+    "cover_type": "Business",
+    "benefit_slug": "inpatient-outpatient",
+    "benefit_label": "SME Group Inpatient + Outpatient",
+    "default_benefits": [
+      "Inpatient",
+      "Outpatient",
+      "Dental",
+      "Optical"
+    ],
+    "location_slug": "nairobi",
+    "location_label": "Nairobi",
+    "tier_slug": "mid-tier",
+    "tier_label": "SME Group Flexible Tiers",
+    "h1": "SME Staff Medical Cover in Nairobi (3–100 Employees) — Compare Team Plans",
+    "subtitle": "Attract and retain talent with structured corporate inpatient, outpatient, dental, and optical tiers tailored for Kenyan SMEs.",
+    "budget_range_annual": "KES 28,000 – 85,000 / employee / yr",
+    "inpatient_limit_range": "KES 500k – 5M Per Family / Employee",
+    "waiting_period_summary": "Waiting periods often waived or reduced for groups of 10+ employees",
+    "hospital_panel_note": "Nationwide cashless provider networks across Nairobi CBD, Westlands, Upper Hill, Kilimani, Karen, and industrial zones.",
+    "fits_best": [
+      "Kenyan startups, agencies, clinics, and growing SMEs with 3 to 100+ staff members.",
+      "Employers wanting tiered cover (e.g., Executive Management vs. General Staff) under one master policy.",
+      "Teams seeking reduced or waived waiting periods on maternity and pre-existing conditions (typically available from 10+ principal members)."
+    ],
+    "watch_outs": [
+      "Micro-groups of 3–9 staff still face standard retail waiting periods on maternity and chronic care.",
+      "Insurers require a current staff census (dates of birth, family sizes, and benefit tiers) to issue binding group quotations.",
+      "Mid-year staff exits and new hires are reconciled via pro-rata credit notes and additions."
+    ],
+    "faqs": [
+      {
+        "q": "What is the minimum number of employees for SME medical cover in Kenya?",
+        "a": "Most Kenyan medical underwriters offer SME group schemes starting from 3 to 5 principal employees, with enhanced group concessions starting at 10+ employees."
+      },
+      {
+        "q": "Are waiting periods waived for company medical schemes?",
+        "a": "For groups with 10 or more principal members, insurers frequently waive general and pre-existing waiting periods (subject to claims history if transferring from another insurer)."
+      },
+      {
+        "q": "Can employees add their spouses and children?",
+        "a": "Yes. Employers can either fund nuclear family dependents or allow staff to top up dependent premiums via payroll."
+      },
+      {
+        "q": "What information is needed to get side-by-side SME quotes?",
+        "a": "Only your team headcount, rough age brackets, and desired benefit limits—no employee National IDs or medical records are needed upfront."
+      }
+    ]
+  },
+  {
+    "slug": "family-kisumu",
+    "url_path": "/medical-cover/family-kisumu/",
+    "audience_slug": "family-with-kids",
+    "audience_label": "Family + Kids",
+    "cover_type": "Family",
+    "benefit_slug": "inpatient-outpatient",
+    "benefit_label": "Inpatient + Outpatient",
+    "default_benefits": [
+      "Inpatient",
+      "Outpatient",
+      "Dental",
+      "Optical"
+    ],
+    "location_slug": "kisumu",
+    "location_label": "Kisumu",
+    "tier_slug": "mid-tier",
+    "tier_label": "Regional & Nationwide Panel",
+    "h1": "Family Medical Cover in Kisumu — Compare Inpatient & Outpatient Plans",
+    "subtitle": "Reliable cashless access at Kisumu's leading private hospitals with nationwide emergency evacuation and referral cover.",
+    "budget_range_annual": "KES 52,000 – 125,000 / yr",
+    "inpatient_limit_range": "KES 1M – 3M Shared Family Inpatient",
+    "waiting_period_summary": "30 days general illness • 10–12 months maternity & pre-existing",
+    "hospital_panel_note": "Cashless access at Aga Khan Hospital Kisumu, Avenue Hospital Kisumu, Nightingale Medical Centre, and Oasis Specialist Hospital, plus Nairobi referral facilities.",
+    "fits_best": [
+      "Nuclear families in Kisumu and the Lake Region seeking predictable paediatric and adult clinic access.",
+      "Households wanting nationwide referral cover in Nairobi or Eldoret for specialised procedures.",
+      "Parents balancing affordable annual premiums with practical KES 50,000–100,000 family outpatient pools."
+    ],
+    "watch_outs": [
+      "Outpatient limits on family plans are usually shared across all family members unless specifically priced per person.",
+      "Dental and optical benefits are capped sub-limits (typically KES 10,000–25,000 per family) with a 12-month waiting period on spectacles/root canals.",
+      "Always verify whether your preferred Milimani or CBD clinic sits on the insurer's Tier-2 or Tier-1 panel."
+    ],
+    "faqs": [
+      {
+        "q": "Which hospitals in Kisumu accept private medical insurance cards?",
+        "a": "Major panel hospitals include Aga Khan Hospital Kisumu, Avenue Hospital Kisumu, Nightingale Hospital, and Star Hospital, alongside nationwide referral hospitals."
+      },
+      {
+        "q": "Is the outpatient limit shared among the whole family?",
+        "a": "On most Kenyan family plans, the inpatient limit is shared per family while outpatient can be structured either as a shared family pool or individual per-person limits."
+      },
+      {
+        "q": "Does Kisumu family cover work if we travel to Nairobi or Mombasa?",
+        "a": "Yes. Kenyan private medical policies provide nationwide access across accredited partner hospitals in every major county."
+      },
+      {
+        "q": "How fast does outpatient cover activate?",
+        "a": "Accidents are covered immediately, while general outpatient illnesses activate after the standard 30-day waiting period."
+      }
+    ]
+  },
+  {
+    "slug": "diaspora-family-nakuru",
+    "url_path": "/medical-cover/diaspora-family-nakuru/",
+    "audience_slug": "diaspora-family",
+    "audience_label": "Diaspora Family",
+    "cover_type": "Family",
+    "benefit_slug": "inpatient-outpatient",
+    "benefit_label": "Inpatient + Outpatient",
+    "default_benefits": [
+      "Inpatient",
+      "Outpatient",
+      "Emergency / evacuation"
+    ],
+    "location_slug": "nakuru",
+    "location_label": "Nakuru",
+    "tier_slug": "mid-tier",
+    "tier_label": "Mid-Tier & Referral Panel",
+    "h1": "Diaspora-Sponsored Family & Parent Medical Cover in Nakuru",
+    "subtitle": "Stop unpredictable emergency wire transfers—set up direct cashless hospital cover in Nakuru for your parents, spouse, or siblings from abroad.",
+    "budget_range_annual": "KES 48,000 – 135,000 / yr",
+    "inpatient_limit_range": "KES 1M – 3M Inpatient + Ambulance",
+    "waiting_period_summary": "30 days general • 10–12 months pre-existing & chronic conditions",
+    "hospital_panel_note": "Direct billing at Nairobi Women's Hospital Nakuru, Mediheal Hospital Nakuru, Nakuru War Memorial, and Evans Sunrise Medical Centre.",
+    "fits_best": [
+      "Kenyans in the US, UK, EU, Middle East, or Australia funding healthcare for family members in Nakuru.",
+      "Sponsors wanting structured annual budgets instead of ad-hoc Harambee or emergency M-Pesa requests.",
+      "Families needing ambulance evacuation from Nakuru to Nairobi referral hospitals when needed."
+    ],
+    "watch_outs": [
+      "Policies must be issued in the names of the Kenya-resident dependents, with the diaspora relative listed as payer/sponsor.",
+      "Annual premiums are paid upfront (via card, bank transfer, or M-Pesa) rather than monthly installments.",
+      "Biometric or OTP verification at hospital reception requires your Nakuru relative to carry their phone or ID."
+    ],
+    "faqs": [
+      {
+        "q": "Can I pay for my family's Nakuru medical cover from abroad?",
+        "a": "Yes. You can complete the entire comparison on WhatsApp and pay the insurer directly via international card, bank transfer, or M-Pesa."
+      },
+      {
+        "q": "Which hospitals in Nakuru are covered?",
+        "a": "Panels cover leading Nakuru facilities including Mediheal, Nakuru War Memorial, Nairobi Women's Hospital Nakuru, and Evans Sunrise Medical Centre."
+      },
+      {
+        "q": "Does the cover include ambulance transfer to Nairobi?",
+        "a": "Yes. Local road ambulance evacuation to higher-tier referral hospitals in Nairobi is standard across most Kenyan inpatient plans."
+      },
+      {
+        "q": "Will I receive policy updates directly on WhatsApp?",
+        "a": "Yes. Your vetted IRA-licensed advisor coordinates onboarding, policy schedules, and renewal reminders directly with you on WhatsApp."
+      }
+    ]
+  }
+]

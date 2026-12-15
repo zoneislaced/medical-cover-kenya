@@ -175,16 +175,55 @@ function validateCurrentStep() {
   }
   return true;
 }
-function openQuoteModal(cover = '', benefit = '') {
+function getPagePrefillContext() {
+  const ctx = (window.MCK_PAGE_CONTEXT && typeof window.MCK_PAGE_CONTEXT === 'object') ? window.MCK_PAGE_CONTEXT : {};
+  const params = new URLSearchParams(window.location.search);
+  const queryBenefits = params.get('benefits') ? params.get('benefits').split(',').map(s => s.trim()).filter(Boolean) : [];
+  return {
+    cover_type: params.get('cover') || ctx.cover_type || '',
+    country: params.get('country') || ctx.country || 'Kenya',
+    country_code: params.get('country_code') || ctx.country_code || 'ke',
+    location: params.get('location') || ctx.location_label || '',
+    pseo_slug: ctx.slug || '',
+    benefits: queryBenefits.length ? queryBenefits : (Array.isArray(ctx.default_benefits) ? [...ctx.default_benefits] : [])
+  };
+}
+
+function openQuoteModal(cover = '', benefit = '', extra = {}) {
   if (!modal) return;
-  Object.assign(state, {cover_type: cover || '', country:'Kenya', country_code:'ke', phone_country_code:'254', adults:'', children:'0', age_band:'', employee_count:'', benefits:[], budget:'', start_when:'', existing_cover:'', full_name:'', phone:'', email:'', contact_method:'WhatsApp', consent:false, marketing_opt_in:false});
-  state.benefits = benefit ? [benefit] : [];
+  const ctx = getPagePrefillContext();
+  const resolvedCover = cover || extra.cover_type || ctx.cover_type || '';
+  const resolvedBenefits = benefit
+    ? [benefit]
+    : (Array.isArray(extra.benefits) && extra.benefits.length ? [...extra.benefits] : [...ctx.benefits]);
+  Object.assign(state, {
+    cover_type: resolvedCover,
+    country: extra.country || ctx.country || 'Kenya',
+    country_code: extra.country_code || ctx.country_code || 'ke',
+    phone_country_code: '254',
+    location_hub: extra.location || ctx.location || '',
+    pseo_slug: extra.pseo_slug || ctx.pseo_slug || '',
+    adults: '',
+    children: '0',
+    age_band: '',
+    employee_count: '',
+    benefits: resolvedBenefits,
+    budget: '',
+    start_when: '',
+    existing_cover: '',
+    full_name: '',
+    phone: '',
+    email: '',
+    contact_method: 'WhatsApp',
+    consent: false,
+    marketing_opt_in: false
+  });
   state.phone_country_iso2 = '';
   step = 1; submitting = false;
   lastFocus = document.activeElement;
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
   renderStep();
-  if (cover) content.querySelector(`[data-value="${CSS.escape(cover)}"]`)?.classList.add('selected');
+  if (resolvedCover) content.querySelector(`[data-value="${CSS.escape(resolvedCover)}"]`)?.classList.add('selected');
   content.querySelector('#quote-title')?.focus();
 }
 function closeQuoteModal() { modal?.classList.remove('open'); modal?.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
@@ -201,6 +240,8 @@ function buildWhatsAppEnquiryUrl(reference) {
     state.email.trim() ? `Email: ${state.email.trim()}` : null,
     `Cover for: ${state.cover_type}`,
     `Country: ${state.country}`,
+    state.location_hub ? `Hospital hub: ${state.location_hub}` : null,
+    state.pseo_slug ? `Guide page: ${state.pseo_slug}` : null,
     partySummary,
     `Benefits: ${state.benefits.join(', ')}`,
     `Budget: ${state.budget}`,
@@ -279,4 +320,15 @@ modal?.addEventListener('keydown', event => {
   const first = focusable[0], last = focusable[focusable.length - 1];
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+
+
+document.querySelectorAll('[data-open-prefill]').forEach(btn => {
+  btn.addEventListener('click', event => {
+    event.preventDefault();
+    openQuoteModal(btn.dataset.prefillCover || '', '', {
+      location: btn.dataset.prefillLocation || '',
+      pseo_slug: btn.dataset.prefillSlug || ''
+    });
+  });
 });
