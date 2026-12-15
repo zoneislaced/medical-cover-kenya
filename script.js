@@ -38,6 +38,30 @@ let phoneInput = null;
 let phoneWidget = null;
 const benefits = ['Inpatient','Outpatient','Maternity','Dental','Optical','Emergency / evacuation'];
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+// ---- helpers added: phone fallback, tidy answers, reference ids
+function normalizePhoneFallback(value, dialCode = '254') {
+  const raw = String(value || '').trim();
+  const digits = raw.replace(/\D/g, '');
+  if (raw.startsWith('+')) return digits.length >= 8 && digits.length <= 15 ? '+' + digits : '';
+  if (String(dialCode) === '254') {
+    if (/^0[17]\d{8}$/.test(digits)) return '+254' + digits.slice(1);
+    if (/^254[17]\d{8}$/.test(digits)) return '+' + digits;
+    if (/^[17]\d{8}$/.test(digits)) return '+254' + digits;
+    return '';
+  }
+  const national = digits.replace(/^0+/, '');
+  if (dialCode && national.length >= 6 && national.length <= 12) return '+' + dialCode + national;
+  return '';
+}
+function pruneByCoverType() {
+  if (state.cover_type === 'Business') { state.adults = ''; state.children = '0'; state.age_band = ''; }
+  else { state.employee_count = ''; }
+}
+function makeReference() {
+  return 'MCK-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+}
+let lastFocus = null;
 function updateProgress() { stepLabel.textContent = `STEP ${step} OF 5`; progressBar.style.width = `${step * 20}%`; }
 function showError(message) {
   const box = content.querySelector('.form-error');
@@ -50,23 +74,23 @@ function renderStep() {
   updateProgress();
   if (step === 1) {
     const opts = [ ['Individual','Just myself'],['Couple','My spouse and I'],['Family','My family'],['Senior','My parent(s) / older adult(s)'],['Business','My employees / business'] ];
-    content.innerHTML = `<h2 id="quote-title">Who would you like to cover?</h2><p class="quote-subtitle">Choose the option that best describes your needs.</p><div class="quote-options">${opts.map(([v,l]) => `<button type="button" class="choice-card ${state.cover_type===v?'selected':''}" data-value="${v}" data-field="cover_type">${l}<span>›</span></button>`).join('')}</div>${commonActions(false)}`;
+    content.innerHTML = `<h2 id="quote-title" tabindex="-1">Who would you like to cover?</h2><p class="quote-subtitle">Choose the option that best describes your needs.</p><div class="quote-options">${opts.map(([v,l]) => `<button type="button" class="choice-card ${state.cover_type===v?'selected':''}" data-value="${v}" data-field="cover_type">${l}<span>›</span></button>`).join('')}</div>${commonActions(false)}`;
   } else if (step === 2) {
     const isBusiness = state.cover_type === 'Business';
-    content.innerHTML = `<h2 id="quote-title">A little about who needs cover.</h2><p class="quote-subtitle">These details help us understand the type of options to explore. No medical history is requested.</p>
+    content.innerHTML = `<h2 id="quote-title" tabindex="-1">A little about who needs cover.</h2><p class="quote-subtitle">These details help us understand the type of options to explore. No medical history is requested.</p>
       <div class="form-grid">
       <label class="form-field full">Which country are you based in?<select name="country" id="lead-country" required><option value="">Select country</option>${countries.map(c=>`<option value="${c.name}" data-country-code="${c.code}" ${state.country_code===c.code?'selected':''}>${c.name}</option>`).join('')}</select></label>
       ${isBusiness ? `<label class="form-field full">How many employees would you like to cover?<select name="employee_count" required><option value="">Select team size</option>${['1–5','6–10','11–25','26–50','51–100','101–250','More than 250'].map(v=>`<option ${state.employee_count===v?'selected':''}>${v}</option>`).join('')}</select></label>` : `<label class="form-field">Number of adults<select name="adults" required><option value="">Select</option>${['1','2','3','4','5+'].map(v=>`<option ${state.adults===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="form-field">Number of children<select name="children" required><option value="0" ${state.children==='0'?'selected':''}>None</option>${['1','2','3','4','5+'].map(v=>`<option ${state.children===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="form-field full">Age range of the oldest person to be covered<select name="age_band" required><option value="">Select age range</option>${['Under 18','18–35','36–45','46–55','56–65','66 and above'].map(v=>`<option ${state.age_band===v?'selected':''}>${v}</option>`).join('')}</select></label>`}
       </div>${commonActions()}`;
   } else if (step === 3) {
-    content.innerHTML = `<h2 id="quote-title">Which benefits matter most?</h2><p class="quote-subtitle">Select all the benefits you'd like to explore. Availability varies by insurer and plan.</p><div class="benefit-choices">${benefits.map(v=>`<label class="benefit-choice"><input type="checkbox" name="benefits" value="${v}" ${state.benefits.includes(v)?'checked':''}><span>${v}</span></label>`).join('')}</div>${commonActions()}`;
+    content.innerHTML = `<h2 id="quote-title" tabindex="-1">Which benefits matter most?</h2><p class="quote-subtitle">Select all the benefits you'd like to explore. Availability varies by insurer and plan.</p><div class="benefit-choices">${benefits.map(v=>`<label class="benefit-choice"><input type="checkbox" name="benefits" value="${v}" ${state.benefits.includes(v)?'checked':''}><span>${v}</span></label>`).join('')}</div>${commonActions()}`;
   } else if (step === 4) {
-    content.innerHTML = `<h2 id="quote-title">Let's understand your budget.</h2><p class="quote-subtitle">This is an indicative range only, not a quote or a promise of price.</p>
+    content.innerHTML = `<h2 id="quote-title" tabindex="-1">Let's understand your budget.</h2><p class="quote-subtitle">This is an indicative range only, not a quote or a promise of price.</p>
       <div class="form-grid"><label class="form-field full">Approximate monthly budget for everyone to be covered<select name="budget" required><option value="">Choose a range</option>${['Under KSh 3,000','KSh 3,000–5,000','KSh 5,001–10,000','KSh 10,001–20,000','Over KSh 20,000','Not sure yet'].map(v=>`<option ${state.budget===v?'selected':''}>${v}</option>`).join('')}</select></label>
       <label class="form-field full">When would you like cover to start?<select name="start_when" required><option value="">Choose timeframe</option>${['As soon as possible','Within 1 month','Within 1–3 months','Just researching'].map(v=>`<option ${state.start_when===v?'selected':''}>${v}</option>`).join('')}</select></label>
       <fieldset class="form-field full"><legend>Do you currently have medical cover?</legend><div class="inline-radios">${['Yes','No','Prefer not to say'].map(v=>`<label><input type="radio" name="existing_cover" value="${v}" ${state.existing_cover===v?'checked':''}> ${v}</label>`).join('')}</div></fieldset></div>${commonActions()}`;
   } else {
-    content.innerHTML = `<h2 id="quote-title">Where can we reach you?</h2><p class="quote-subtitle">Share your contact details so the team can follow up about your enquiry.</p>
+    content.innerHTML = `<h2 id="quote-title" tabindex="-1">Where can we reach you?</h2><p class="quote-subtitle">Share your contact details so the team can follow up about your enquiry.</p>
       <div class="form-grid"><label class="form-field full">Full name<input name="full_name" autocomplete="name" maxlength="100" placeholder="Your name" value="${escapeHtml(state.full_name)}" required></label>
       <label class="form-field full">Phone number<input name="phone" id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter your phone number" value="${escapeHtml(state.phone)}" required><small>Select your calling code and enter your number. International numbers are supported.</small></label>
       <label class="form-field full">Email address <span class="optional-label">(optional)</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" value="${escapeHtml(state.email)}"></label>
@@ -79,7 +103,7 @@ function renderStep() {
     phoneInput = content.querySelector('#lead-phone');
     if (phoneInput && window.intlTelInput) {
       phoneWidget = window.intlTelInput(phoneInput, {
-        initialCountry: state.phone_country_iso2 || 'ke',
+        initialCountry: state.phone_country_iso2 || state.country_code || 'ke',
         separateDialCode: true,
         nationalMode: true,
         autoPlaceholder: 'polite',
@@ -98,8 +122,9 @@ function renderStep() {
     const selected = event.target.selectedOptions[0];
     state.country = event.target.value;
     state.country_code = selected?.dataset.countryCode || '';
+    state.phone_country_iso2 = '';
   });
-  content.querySelector('[data-back]')?.addEventListener('click', () => { saveVisibleFields(); step = Math.max(1, step-1); renderStep(); });
+  content.querySelector('[data-back]')?.addEventListener('click', () => { saveVisibleFields(); step = Math.max(1, step-1); renderStep(); content.querySelector('#quote-title')?.focus(); });
   content.querySelectorAll('[data-value]').forEach(btn => btn.addEventListener('click', () => {
     state[btn.dataset.field] = btn.dataset.value;
     content.querySelectorAll('[data-value]').forEach(b=>b.classList.toggle('selected', b===btn));
@@ -108,6 +133,7 @@ function renderStep() {
     if (step === 5 && phoneWidget?.promise) { try { await phoneWidget.promise; } catch (_) {} }
     if (!validateCurrentStep()) return;
     saveVisibleFields();
+    if (step === 1) pruneByCoverType();
     if (step < 5) { step++; renderStep(); content.querySelector('#quote-title')?.focus(); }
     else await submitLead();
   });
@@ -136,7 +162,12 @@ function validateCurrentStep() {
   if (step === 4 && (!state.budget || !state.start_when || !state.existing_cover)) return showError('Please complete the budget, start timeframe and current cover questions.'), false;
   if (step === 5) {
     if (!state.full_name.trim()) return showError('Please enter your name.'), false;
-    if (!phoneWidget) return showError('The international phone selector did not load. Refresh the page and try again.'), false;
+    const rawPhone = (content.querySelector('#lead-phone')?.value || state.phone || '').trim();
+    const widgetReady = phoneWidget && window.intlTelInput && window.intlTelInput.utils;
+    if (widgetReady) {
+      } else if (!normalizePhoneFallback(rawPhone, phoneWidget?.getSelectedCountryData?.().dialCode || state.phone_country_code || '254')) {
+      return showError('Enter a valid phone number, for example 0706 855 633 or +254 706 855 633.'), false;
+    }
     if (!phoneWidget.isValidNumber()) return showError('Enter a valid phone number for the selected calling code.'), false;
     if (state.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) return showError('Please enter a valid email address or leave it blank.'), false;
     if (state.contact_method === 'Email' && !state.email) return showError('Please add an email address or choose WhatsApp / phone call.'), false;
@@ -144,26 +175,35 @@ function validateCurrentStep() {
   }
   return true;
 }
-function openQuoteModal(cover = '') {
+function openQuoteModal(cover = '', benefit = '') {
   if (!modal) return;
   Object.assign(state, {cover_type: cover || '', country:'Kenya', country_code:'ke', phone_country_code:'254', adults:'', children:'0', age_band:'', employee_count:'', benefits:[], budget:'', start_when:'', existing_cover:'', full_name:'', phone:'', email:'', contact_method:'WhatsApp', consent:false, marketing_opt_in:false});
+  state.benefits = benefit ? [benefit] : [];
+  state.phone_country_iso2 = '';
   step = 1; submitting = false;
+  lastFocus = document.activeElement;
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
   renderStep();
   if (cover) content.querySelector(`[data-value="${CSS.escape(cover)}"]`)?.classList.add('selected');
+  content.querySelector('#quote-title')?.focus();
 }
-function closeQuoteModal() { modal?.classList.remove('open'); modal?.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
+function closeQuoteModal() { modal?.classList.remove('open'); modal?.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
 async function submitLead() {
   if (submitting) return;
   submitting = true;
   const next = content.querySelector('[data-next]');
   if (next) { next.disabled = true; next.textContent = 'Sending…'; }
   if (phoneWidget) {
-    state.phone = phoneWidget.getNumber();
+    state.phone = phoneWidget.getNumber() || state.phone;
     const phoneCountry = phoneWidget.getSelectedCountryData();
     state.phone_country_code = phoneCountry.dialCode || '';
     state.phone_country_iso2 = phoneCountry.iso2 || '';
   }
+  pruneByCoverType();
+  if (!phoneWidget || !(window.intlTelInput && window.intlTelInput.utils)) {
+    state.phone = normalizePhoneFallback(state.phone, state.phone_country_code || '254') || state.phone;
+  }
+  const reference = makeReference();
   const payload = new URLSearchParams();
   payload.append('form-name','medical-cover-kenya-leads');
   payload.append('bot-field','');
@@ -172,12 +212,20 @@ async function submitLead() {
     else payload.append(key, typeof value === 'boolean' ? String(value) : String(value ?? ''));
   });
   payload.append('source_page', window.location.href);
+  payload.append('reference', reference);
   try {
     const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:payload.toString() });
     if (!response.ok) throw new Error(`Submission failed (${response.status})`);
     stepLabel.textContent = 'ENQUIRY RECEIVED'; progressBar.style.width = '100%';
-    content.innerHTML = `<div class="success-mark">✓</div><h2 id="quote-title">Thank you, ${escapeHtml(state.full_name.split(' ')[0])}.</h2><p class="quote-subtitle">Your enquiry has been received. A member of the Medical Cover Kenya team or an authorised insurance partner may contact you using your preferred method.</p><div class="quote-preview-card"><span class="quote-preview-icon">✓</span><div><strong>Enquiry submitted successfully</strong><small>Reference: MCK-${Date.now().toString().slice(-7)}</small></div></div><div class="quote-actions"><button class="button button-primary" type="button" data-finish>Done</button></div><p class="data-note">Submitting an enquiry does not create an insurance policy or guarantee eligibility or pricing.</p>`;
+    content.innerHTML = `<div class="success-mark">✓</div><h2 id="quote-title" tabindex="-1">Thank you, ${escapeHtml(state.full_name.split(' ')[0])}.</h2><p class="quote-subtitle">Your enquiry has been received. A member of the Medical Cover Kenya team or an authorised insurance partner may contact you using your preferred method.</p><div class="quote-preview-card"><span class="quote-preview-icon">✓</span><div><strong>Enquiry submitted successfully</strong><small>Reference: ${reference}</small></div></div><div class="quote-actions"><button class="button button-primary" type="button" data-finish>Done</button></div><p class="data-note">Submitting an enquiry does not create an insurance policy or guarantee eligibility or pricing.</p>`;
     content.querySelector('[data-finish]')?.addEventListener('click',closeQuoteModal);
+    // conversion hooks for ads/analytics (only fire if those tags are installed; no personal data is sent)
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'enquiry_submitted', cover_type: state.cover_type });
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { cover_type: state.cover_type });
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+    } catch (_) {}
   } catch (error) {
     submitting = false;
     const msg = location.protocol === 'file:' ? 'This form needs to be deployed to Netlify before it can receive submissions. Please open the live Netlify website to test it.' : 'We could not send your enquiry right now. Please check your connection and try again.';
@@ -185,8 +233,17 @@ async function submitLead() {
     if (next) { next.disabled = false; next.innerHTML = 'Submit enquiry <span>→</span>'; }
   }
 }
-document.querySelectorAll('#cta-email, .header-cta, .mobile-nav .button, a[href="#enquire"]:not([data-cover])').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openQuoteModal(); }));
+document.querySelectorAll('#cta-email, .header-cta, .mobile-nav .button, a[href="#enquire"]:not([data-cover])').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openQuoteModal('', link.dataset.benefit || ''); }));
 document.querySelectorAll('[data-cover]').forEach(card => card.addEventListener('click', event => { event.preventDefault(); openQuoteModal(card.dataset.cover === 'Senior' ? 'Senior' : card.dataset.cover); }));
 closeButtons.forEach(btn=>btn.addEventListener('click',closeQuoteModal));
 modal?.addEventListener('click',event=>{if(event.target.matches('[data-close-modal]'))closeQuoteModal();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal?.classList.contains('open'))closeQuoteModal();});
+
+modal?.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const focusable = [...modal.querySelectorAll('button:not([disabled]),a[href],input:not([type="hidden"]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
