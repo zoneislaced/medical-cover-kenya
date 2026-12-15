@@ -188,6 +188,29 @@ function openQuoteModal(cover = '', benefit = '') {
   content.querySelector('#quote-title')?.focus();
 }
 function closeQuoteModal() { modal?.classList.remove('open'); modal?.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
+function buildWhatsAppEnquiryUrl(reference) {
+  const baseWa = (window.MCK_CONFIG && window.MCK_CONFIG.whatsappBaseHref) || 'https://wa.me/254706855633';
+  const partySummary = state.cover_type === 'Business'
+    ? `Team size: ${state.employee_count || 'Not specified'}`
+    : `Adults: ${state.adults || 'Not specified'}, Children: ${state.children || '0'}, Oldest age: ${state.age_band || 'Not specified'}`;
+  const lines = [
+    'Hello Medical Cover Kenya, I would like to submit a medical cover enquiry:',
+    `Reference: ${reference}`,
+    `Name: ${state.full_name.trim()}`,
+    `Phone: ${state.phone.trim()}`,
+    state.email.trim() ? `Email: ${state.email.trim()}` : null,
+    `Cover for: ${state.cover_type}`,
+    `Country: ${state.country}`,
+    partySummary,
+    `Benefits: ${state.benefits.join(', ')}`,
+    `Budget: ${state.budget}`,
+    `Start timeframe: ${state.start_when}`,
+    `Existing cover: ${state.existing_cover}`,
+    `Preferred contact: ${state.contact_method}`
+  ].filter(Boolean);
+  return `${baseWa}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 async function submitLead() {
   if (submitting) return;
   submitting = true;
@@ -204,6 +227,7 @@ async function submitLead() {
     state.phone = normalizePhoneFallback(state.phone, state.phone_country_code || '254') || state.phone;
   }
   const reference = makeReference();
+  const waUrl = buildWhatsAppEnquiryUrl(reference);
   const payload = new URLSearchParams();
   payload.append('form-name','medical-cover-kenya-leads');
   payload.append('bot-field','');
@@ -213,25 +237,34 @@ async function submitLead() {
   });
   payload.append('source_page', window.location.href);
   payload.append('reference', reference);
+
+  let netlifyOk = false;
   try {
     const response = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:payload.toString() });
-    if (!response.ok) throw new Error(`Submission failed (${response.status})`);
-    stepLabel.textContent = 'ENQUIRY RECEIVED'; progressBar.style.width = '100%';
-    content.innerHTML = `<div class="success-mark">✓</div><h2 id="quote-title" tabindex="-1">Thank you, ${escapeHtml(state.full_name.split(' ')[0])}.</h2><p class="quote-subtitle">Your enquiry has been received. A member of the Medical Cover Kenya team or an authorised insurance partner may contact you using your preferred method.</p><div class="quote-preview-card"><span class="quote-preview-icon">✓</span><div><strong>Enquiry submitted successfully</strong><small>Reference: ${reference}</small></div></div><div class="quote-actions"><button class="button button-primary" type="button" data-finish>Done</button></div><p class="data-note">Submitting an enquiry does not create an insurance policy or guarantee eligibility or pricing.</p>`;
-    content.querySelector('[data-finish]')?.addEventListener('click',closeQuoteModal);
-    // conversion hooks for ads/analytics (only fire if those tags are installed; no personal data is sent)
-    try {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'enquiry_submitted', cover_type: state.cover_type });
-      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { cover_type: state.cover_type });
-      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
-    } catch (_) {}
-  } catch (error) {
-    submitting = false;
-    const msg = location.protocol === 'file:' ? 'This form needs to be deployed to Netlify before it can receive submissions. Please open the live Netlify website to test it.' : 'We could not send your enquiry right now. Please check your connection and try again.';
-    showError(msg);
-    if (next) { next.disabled = false; next.innerHTML = 'Submit enquiry <span>→</span>'; }
+    netlifyOk = response.ok;
+  } catch (_) {
+    netlifyOk = false;
   }
+
+  if (state.contact_method === 'WhatsApp' || !netlifyOk) {
+    try { window.open(waUrl, '_blank', 'noopener,noreferrer'); } catch (_) {}
+  }
+
+  stepLabel.textContent = netlifyOk ? 'ENQUIRY RECEIVED' : 'READY FOR WHATSAPP';
+  progressBar.style.width = '100%';
+  const statusTitle = netlifyOk ? 'Enquiry submitted successfully' : 'Continue on WhatsApp';
+  const statusLead = netlifyOk
+    ? 'Your enquiry has been recorded. You can also send a pre-filled summary straight to our WhatsApp.'
+    : 'Direct form posting is unavailable here, so send your formatted enquiry summary directly to WhatsApp below.';
+  content.innerHTML = `<div class="success-mark">✓</div><h2 id="quote-title" tabindex="-1">Thank you, ${escapeHtml(state.full_name.split(' ')[0])}.</h2><p class="quote-subtitle">${statusLead}</p><div class="quote-preview-card"><span class="quote-preview-icon">✓</span><div><strong>${statusTitle}</strong><small>Reference: ${reference}</small></div></div><div class="quote-actions"><a class="button button-primary" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener">Send on WhatsApp <span>↗</span></a><button class="button button-outline" type="button" data-finish>Done</button></div><p class="data-note">Submitting an enquiry does not create an insurance policy or guarantee eligibility or pricing.</p>`;
+  content.querySelector('[data-finish]')?.addEventListener('click',closeQuoteModal);
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'enquiry_submitted', cover_type: state.cover_type, channel: state.contact_method });
+    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { cover_type: state.cover_type });
+    if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+  } catch (_) {}
+  submitting = false;
 }
 document.querySelectorAll('#cta-email, .header-cta, .mobile-nav .button, a[href="#enquire"]:not([data-cover])').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openQuoteModal('', link.dataset.benefit || ''); }));
 document.querySelectorAll('[data-cover]').forEach(card => card.addEventListener('click', event => { event.preventDefault(); openQuoteModal(card.dataset.cover === 'Senior' ? 'Senior' : card.dataset.cover); }));
