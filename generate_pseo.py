@@ -203,7 +203,7 @@ for page in pages:
             <a href="../../privacy.html" class="privacy-link">Privacy notice</a>
             <a href="../../terms.html" class="terms-link">Terms of use</a>
             <a href="../../index.html#contact">Contact</a>
-            <a href="tel:+254706855633" data-contact-tel>Call Us</a>
+            <a href="tel:+254706855633" data-contact-tel>Call Us (+254 706 855633)</a>
             <a href="https://wa.me/254706855633?text=Hello%20Medical%20Cover%20Kenya%2C%20I%27d%20like%20to%20enquire%20about%20medical%20cover." data-contact-wa target="_blank" rel="noopener">WhatsApp us</a>
           </div>
         </div>
@@ -296,7 +296,7 @@ hub_html = f"""<!DOCTYPE html>
             <a href="../privacy.html" class="privacy-link">Privacy notice</a>
             <a href="../terms.html" class="terms-link">Terms of use</a>
             <a href="../index.html#contact">Contact</a>
-            <a href="tel:+254706855633" data-contact-tel>Call Us</a>
+            <a href="tel:+254706855633" data-contact-tel>Call Us (+254 706 855633)</a>
             <a href="https://wa.me/254706855633?text=Hello%20Medical%20Cover%20Kenya%2C%20I%27d%20like%20to%20enquire%20about%20medical%20cover." data-contact-wa target="_blank" rel="noopener">WhatsApp us</a>
           </div>
         </div>
