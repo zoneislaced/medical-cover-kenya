@@ -76,7 +76,7 @@ for page in pages:
   <title>{html.escape(page['h1'])} | Medical Cover Kenya</title>
   <meta name="description" content="{html.escape(page['subtitle'])}">
   <link rel="canonical" href="{SITE_URL}/medical-cover/{slug}/">
-  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.jpeg">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.png">
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
   <script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>
@@ -85,7 +85,7 @@ for page in pages:
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a href="../../index.html" class="brand" aria-label="Medical Cover Kenya home">
-        <span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.jpeg" alt="Medical Cover Kenya logo"></span>
+        <span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.png" alt="Medical Cover Kenya logo"></span>
         <span class="brand-name">Medical <span>Cover Kenya</span><small>INDEPENDENT HEALTH COVER GUIDE</small></span>
       </a>
       <a class="button button-primary header-cta" href="#enquire" data-open-prefill data-prefill-cover="{html.escape(page['cover_type'])}" data-prefill-location="{html.escape(page['location_label'])}" data-prefill-slug="{html.escape(slug)}">Compare Plans <span>↗</span></a>
@@ -177,7 +177,7 @@ for page in pages:
       <div class="footer-top">
         <div class="footer-brand">
           <a href="../../index.html" class="brand brand-light">
-            <span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.jpeg" alt="Medical Cover Kenya logo"></span>
+            <span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.png" alt="Medical Cover Kenya logo"></span>
             <span class="brand-name">Medical <span>Cover Kenya</span><small>MEDICAL COVER, MADE SIMPLER.</small></span>
           </a>
           <p>Helping you explore medical cover options for yourself, your family and your business.</p>
@@ -248,13 +248,13 @@ hub_html = f"""<!DOCTYPE html>
   <title>Kenya Medical Cover Guides by Household &amp; City | Medical Cover Kenya</title>
   <meta name="description" content="Compare realistic medical insurance costs, waiting periods, and hospital panels across Nairobi, Mombasa, Kisumu, and Nakuru.">
   <link rel="canonical" href="{SITE_URL}/medical-cover/">
-  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.jpeg">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="../index.html" class="brand"><span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.jpeg" alt="Medical Cover Kenya logo"></span><span class="brand-name">Medical <span>Cover Kenya</span><small>INDEPENDENT HEALTH COVER GUIDE</small></span></a>
+      <a href="../index.html" class="brand"><span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.png" alt="Medical Cover Kenya logo"></span><span class="brand-name">Medical <span>Cover Kenya</span><small>INDEPENDENT HEALTH COVER GUIDE</small></span></a>
       <div style="display:flex;gap:10px;align-items:center;"><a class="button button-outline" href="tel:+254706855633" data-contact-tel>Call Us <span>↗</span></a><a class="button button-primary header-cta" href="../index.html#enquire">Find medical cover <span>↗</span></a></div>
     </div>
   </header>
@@ -270,7 +270,7 @@ hub_html = f"""<!DOCTYPE html>
       <div class="footer-top">
         <div class="footer-brand">
           <a href="../index.html" class="brand brand-light">
-            <span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.jpeg" alt="Medical Cover Kenya logo"></span>
+            <span class="brand-mark"><img src="https://raw.githubusercontent.com/zoneislaced/medical-cover-kenya/refs/heads/main/logo.png" alt="Medical Cover Kenya logo"></span>
             <span class="brand-name">Medical <span>Cover Kenya</span><small>MEDICAL COVER, MADE SIMPLER.</small></span>
           </a>
           <p>Helping you explore medical cover options for yourself, your family and your business.</p>

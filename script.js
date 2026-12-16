@@ -24,7 +24,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Five-step lead enquiry. Netlify Forms receives submissions after deployment.
 const modal = document.querySelector('#quote-modal');
 const content = document.querySelector('#quote-form-content');
 const stepLabel = document.querySelector('#quote-step-label');
@@ -39,7 +38,6 @@ let phoneWidget = null;
 const benefits = ['Inpatient','Outpatient','Maternity','Dental','Optical','Emergency / evacuation'];
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
-// ---- helpers added: phone fallback, tidy answers, reference ids
 function normalizePhoneFallback(value, dialCode = '254') {
   const raw = String(value || '').trim();
   const digits = raw.replace(/\D/g, '');
