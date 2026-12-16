@@ -306,7 +306,12 @@ async function submitLead() {
   submitting = false;
 }
 document.querySelectorAll('#cta-email, .header-cta, .mobile-nav .button, a[href="#enquire"]:not([data-cover])').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openQuoteModal('', link.dataset.benefit || ''); }));
-document.querySelectorAll('[data-cover]').forEach(card => card.addEventListener('click', event => { event.preventDefault(); openQuoteModal(card.dataset.cover === 'Senior' ? 'Senior' : card.dataset.cover); }));
+document.querySelectorAll('.tile-sublink').forEach(link => link.addEventListener('click', event => event.stopPropagation()));
+document.querySelectorAll('[data-cover]').forEach(card => card.addEventListener('click', event => {
+  if (event.target.closest('.tile-sublink')) return;
+  event.preventDefault();
+  openQuoteModal(card.dataset.cover === 'Senior' ? 'Senior' : card.dataset.cover);
+}));
 closeButtons.forEach(btn=>btn.addEventListener('click',closeQuoteModal));
 modal?.addEventListener('click',event=>{if(event.target.matches('[data-close-modal]'))closeQuoteModal();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal?.classList.contains('open'))closeQuoteModal();});

@@ -14,7 +14,11 @@ with open(os.path.join(base_dir, "index.html"), "r", encoding="utf-8") as f:
 
 modal_start = base_index.find('<div class="quote-modal"')
 footer_start = base_index.find("<footer")
-modal_markup = base_index[modal_start:footer_start].strip()
+modal_markup = (
+    base_index[modal_start:footer_start].strip()
+    if modal_start != -1 and footer_start != -1 and footer_start > modal_start
+    else ""
+)
 
 med_cover_dir = os.path.join(base_dir, "medical-cover")
 os.makedirs(med_cover_dir, exist_ok=True)
